@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Agri Network</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== SPLASH SCREEN ========== -->
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <div class="logo-icon">🌾</div>
+        <h1>Smart Agri<br/><span>Network</span></h1>
+      </div>
+      <p class="splash-sub">Decision Intelligence for Tamil Nadu Farmers</p>
+      <button class="btn-primary" onclick="startApp()">Get Started →</button>
+    </div>
+    <div class="splash-bg-shapes">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN APP ========== -->
+  <div id="app" class="app hidden">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="header-logo">🌾</span>
+        <span class="header-title">SmartAgri</span>
+      </div>
+      <div class="step-dots" id="stepDots">
+        <span class="dot active" data-step="1"></span>
+        <span class="dot" data-step="2"></span>
+        <span class="dot" data-step="3"></span>
+        <span class="dot" data-step="4"></span>
+        <span class="dot" data-step="5"></span>
+        <span class="dot" data-step="6"></span>
+      </div>
+    </header>
+
+    <!-- ========== STEP 1: FARMER INPUT ========== -->
+    <section class="step active" id="step1">
+      <div class="step-header">
+        <div class="step-badge">Step 1 of 6</div>
+        <h2>Tell us about<br/>your <span class="accent">harvest</span></h2>
+        <p>Enter your crop details to get intelligent market insights</p>
+      </div>
+
+      <div class="form-card">
+        <div class="form-group">
+          <label>🌱 Crop Name</label>
+          <div class="crop-grid">
+            <button class="crop-btn active" onclick="selectCrop(this,'Tomato')">🍅 Tomato</button>
+            <button class="crop-btn" onclick="selectCrop(this,'Onion')">🧅 Onion</button>
+            <button class="crop-btn" onclick="selectCrop(this,'Brinjal')">🍆 Brinjal</button>
+            <button class="crop-btn" onclick="selectCrop(this,'Banana')">🍌 Banana</button>
+            <button class="crop-btn" onclick="selectCrop(this,'Chilli')">🌶️ Chilli</button>
+            <button class="crop-btn" onclick="selectCrop(this,'Spinach')">🥬 Spinach</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>⚖️ Quantity (kg)</label>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(-50)">−</button>
+            <div class="qty-display">
+              <span id="qtyValue">500</span>
+              <small>kg</small>
+            </div>
+            <button class="qty-btn" onclick="changeQty(50)">+</button>
+          </div>
+          <input type="range" id="qtySlider" min="100" max="2000" value="500" step="50" oninput="updateQty(this.value)" class="qty-slider"/>
+        </div>
+
+        <div class="form-group">
+          <label>📍 Your Location</label>
+          <div class="location-grid">
+            <button class="loc-btn active" onclick="selectLoc(this,'Erode')">Erode</button>
+            <button class="loc-btn" onclick="selectLoc(this,'Coimbatore')">Coimbatore</button>
+            <button class="loc-btn" onclick="selectLoc(this,'Salem')">Salem</button>
+            <button class="loc-btn" onclick="selectLoc(this,'Madurai')">Madurai</button>
+            <button class="loc-btn" onclick="selectLoc(this,'Trichy')">Trichy</button>
+            <button class="loc-btn" onclick="selectLoc(this,'Tirunelveli')">Tirunelveli</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary full" onclick="goToStep(2)">Analyse Market →</button>
+    </section>
+
+    <!-- ========== STEP 2: AI ANALYSIS ========== -->
+    <section class="step" id="step2">
+      <div class="step-header">
+        <div class="step-badge">Step 2 of 6</div>
+        <h2>AI Market<br/><span class="accent">Analysis</span></h2>
+      </div>
+
+      <div class="analysis-container" id="analysisContainer">
+        <!-- Dynamic analysis messages -->
+      </div>
+
+      <div class="result-card hidden" id="analysisResult">
+        <div class="result-row">
+          <div class="result-item">
+            <small>Recommended Price</small>
+            <strong id="priceRange">₹28 – ₹32/kg</strong>
+          </div>
+          <div class="result-item">
+            <small>Demand Level</small>
+            <div class="demand-badge high" id="demandBadge">HIGH</div>
+          </div>
+        </div>
+        <div class="demand-bar-wrap">
+          <small>Market Demand</small>
+          <div class="demand-bar">
+            <div class="demand-fill" id="demandFill" style="width:0%"></div>
+          </div>
+          <div class="demand-labels">
+            <span>Low</span><span>Medium</span><span>High</span>
+          </div>
+        </div>
+        <div class="location-tag" id="locationTag">
+          📍 High demand detected in <strong>Erode</strong>
+        </div>
+      </div>
+
+      <button class="btn-primary full hidden" id="step2Next" onclick="goToStep(3)">See Pricing Insight →</button>
+    </section>
+
+    <!-- ========== STEP 3: SMART PRICING ========== -->
+    <section class="step" id="step3">
+      <div class="step-header">
+        <div class="step-badge">Step 3 of 6</div>
+        <h2>Smart Pricing<br/><span class="accent">Insight</span></h2>
+        <p>See how much more you can earn</p>
+      </div>
+
+      <div class="pricing-compare">
+        <div class="price-block old">
+          <small>Without SmartAgri</small>
+          <div class="price-num" id="oldPrice">₹10<span>/kg</span></div>
+          <div class="price-label loss">Intermediary Price</div>
+        </div>
+        <div class="vs-arrow">→</div>
+        <div class="price-block new">
+          <small>With SmartAgri</small>
+          <div class="price-num" id="newPrice">₹30<span>/kg</span></div>
+          <div class="price-label gain">Market Price</div>
+        </div>
+      </div>
+
+      <div class="income-card" id="incomeCard">
+        <div class="income-row">
+          <span>Old Income</span>
+          <strong id="oldIncome" class="old-val">₹5,000</strong>
+        </div>
+        <div class="income-row">
+          <span>New Income</span>
+          <strong id="newIncome" class="new-val">₹15,000</strong>
+        </div>
+        <div class="income-divider"></div>
+        <div class="income-row big">
+          <span>You earn</span>
+          <strong id="extraIncome" class="extra-val">+₹10,000 more!</strong>
+        </div>
+        <div class="income-badge" id="incomeBadge">+200% Income</div>
+      </div>
+
+      <button class="btn-primary full" onclick="goToStep(4)">Join Aggregation →</button>
+    </section>
+
+    <!-- ========== STEP 4: AGGREGATION ========== -->
+    <section class="step" id="step4">
+      <div class="step-header">
+        <div class="step-badge">Step 4 of 6</div>
+        <h2>Farmer<br/><span class="accent">Aggregation</span></h2>
+        <p>Combine with nearby farmers for bulk power</p>
+      </div>
+
+      <div class="aggregation-map">
+        <div class="agg-farmer you pulse">
+          <div class="farmer-avatar">👨‍🌾</div>
+          <small>You</small>
+          <span id="yourQtyBadge">500 kg</span>
+        </div>
+        <div class="agg-lines" id="aggLines">
+          <!-- JS populates -->
+        </div>
+      </div>
+
+      <div class="agg-total-card" id="aggTotalCard">
+        <div class="agg-row">
+          <span>Your Quantity</span>
+          <strong id="yourQtyAgg">500 kg</strong>
+        </div>
+        <div class="agg-row">
+          <span>Other Farmers</span>
+          <strong>+5,500 kg</strong>
+        </div>
+        <div class="agg-divider"></div>
+        <div class="agg-row big">
+          <span>Combined Power</span>
+          <strong id="totalQty" class="accent">6,000 kg</strong>
+        </div>
+        <div class="agg-note">🔒 Bulk selling unlocked — No intermediaries needed</div>
+      </div>
+
+      <button class="btn-primary full" onclick="goToStep(5)">View Buyer Offers →</button>
+    </section>
+
+    <!-- ========== STEP 5: BUYER COMPETITION ========== -->
+    <section class="step" id="step5">
+      <div class="step-header">
+        <div class="step-badge">Step 5 of 6</div>
+        <h2>Buyer<br/><span class="accent">Competition</span></h2>
+        <p>Watch buyers compete for your produce</p>
+      </div>
+
+      <div class="buyers-list" id="buyersList">
+        <!-- JS populates -->
+      </div>
+
+      <div class="best-offer-card hidden" id="bestOfferCard">
+        <div class="best-label">🏆 Best Offer Selected</div>
+        <div class="best-buyer" id="bestBuyer">Metro Cash & Carry</div>
+        <div class="best-price" id="bestPrice">₹32/kg</div>
+        <div class="best-distance" id="bestDistance">📍 12 km away</div>
+      </div>
+
+      <button class="btn-primary full hidden" id="step5Next" onclick="goToStep(6)">Plan Delivery →</button>
+    </section>
+
+    <!-- ========== STEP 6: DELIVERY & FINAL ========== -->
+    <section class="step" id="step6">
+      <div class="step-header">
+        <div class="step-badge">Step 6 of 6</div>
+        <h2>Delivery<br/><span class="accent">Plan</span></h2>
+      </div>
+
+      <div class="route-card">
+        <div class="route-point origin">
+          <div class="route-icon">🏡</div>
+          <div class="route-info">
+            <strong>Pickup</strong>
+            <span id="farmLocation">Your Farm, Erode</span>
+          </div>
+        </div>
+        <div class="route-line">
+          <div class="route-truck" id="routeTruck">🚛</div>
+          <div class="route-distance" id="routeDistance">20 km</div>
+        </div>
+        <div class="route-point destination">
+          <div class="route-icon">🏭</div>
+          <div class="route-info">
+            <strong>Drop</strong>
+            <span id="buyerWarehouse">Buyer Warehouse</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="delivery-status">
+        <div class="status-item done">
+          <span class="status-icon">✅</span>
+          <span>Crop registered</span>
+        </div>
+        <div class="status-item done">
+          <span class="status-icon">✅</span>
+          <span>Buyer confirmed</span>
+        </div>
+        <div class="status-item active">
+          <span class="status-icon">🔄</span>
+          <span>Pickup scheduled</span>
+        </div>
+        <div class="status-item pending">
+          <span class="status-icon">⏳</span>
+          <span>Payment on delivery</span>
+        </div>
+      </div>
+
+      <!-- FINAL SUMMARY -->
+      <div class="final-summary">
+        <div class="final-title">🎉 Your Smart Sale</div>
+        <div class="final-grid">
+          <div class="final-item">
+            <small>Crop</small>
+            <strong id="finalCrop">Tomato</strong>
+          </div>
+          <div class="final-item">
+            <small>Quantity</small>
+            <strong id="finalQty">500 kg</strong>
+          </div>
+          <div class="final-item">
+            <small>Sale Price</small>
+            <strong id="finalPrice" class="accent">₹32/kg</strong>
+          </div>
+          <div class="final-item">
+            <small>Total Earned</small>
+            <strong id="finalEarning" class="accent">₹16,000</strong>
+          </div>
+        </div>
+        <div class="final-cta">
+          <button class="btn-secondary" onclick="resetApp()">← New Sale</button>
+          <button class="btn-primary" onclick="shareResult()">Share Result 🔗</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
